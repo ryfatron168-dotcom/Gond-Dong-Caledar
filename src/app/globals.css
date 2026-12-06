@@ -1060,7 +1060,7 @@ input:focus-visible {
   }
   .calendar-footnote {
     align-items: flex-start;
-    flex-direction: column;
+    flex-direction: row;
   }
 }
 
@@ -1319,8 +1319,8 @@ input:focus-visible {
     line-height: 2;
   }
   .app-footer {
-    align-items: flex-start;
-    flex-direction: row;
+    align-items: center;
+    flex-direction: column;
     gap: 4px;
     font-size: 11px;
   }
