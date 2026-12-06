@@ -1095,44 +1095,57 @@ input:focus-visible {
     font-size: 12px;
   }
   .content-layout {
-    padding-top: 20px;
+    padding-top: 8px;
   }
   .intro {
-    margin-bottom: 17px;
-  }
-  .intro h1 {
-    font-size: 25px;
-  }
-  .intro > p:last-child {
-    font-size: 13px;
+    display: none;
   }
   .calendar-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 11px;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
   }
   .month-navigation {
-    width: 100%;
-    justify-content: space-between;
+    min-width: 0;
+    flex: 1;
+    gap: 4px;
+  }
+  .month-navigation .icon-button {
+    width: 34px;
+    height: 34px;
   }
   .month-navigation h2 {
+    flex: 1;
     min-width: 0;
-    font-size: 19px;
+    font-size: 17px;
   }
   .calendar-actions {
-    width: 100%;
+    flex: 0 0 auto;
+    gap: 5px;
   }
   .today-button,
   .date-control-button {
-    min-height: 40px;
+    min-height: 36px;
+  }
+  .today-button {
+    padding: 6px 10px;
+  }
+  .date-control-button {
+    width: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+  .date-control-label {
+    display: none;
   }
   .calendar-card {
-    padding: 6px;
-    border-radius: 17px;
+    padding: 4px;
+    border-radius: 15px;
+    box-shadow: none;
   }
   .weekday {
-    padding: 7px 0 9px;
-    font-size: 12px;
+    padding: 5px 0 7px;
+    font-size: 11px;
   }
   .calendar-grid {
     gap: 3px;
@@ -1175,18 +1188,43 @@ input:focus-visible {
     font-size: 13px;
   }
   .rating-filter {
-    padding: 8px;
+    width: 100%;
+    margin-bottom: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .rating-filter legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
   .rating-filter-options {
+    flex-wrap: nowrap;
     gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rating-filter-options::-webkit-scrollbar {
+    display: none;
   }
   .rating-filter-option {
-    min-height: 34px;
-    padding: 5px 8px;
-    font-size: 11px;
+    flex: 0 0 auto;
+    min-height: 30px;
+    padding: 4px 7px;
+    font-size: 10px;
   }
   .rating-filter-hint {
-    font-size: 11px;
+    display: none;
   }
   .date-picker-direct input {
     width: 100%;

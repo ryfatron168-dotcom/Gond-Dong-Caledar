@@ -232,13 +232,14 @@ export default function App() {
               <button
                 className="date-control-button"
                 type="button"
+                aria-label="ទៅកាន់កាលបរិច្ឆេទ"
                 aria-expanded={dateControlOpen}
                 onClick={() => {
                   if (!dateControlOpen) setDraftDate(selectedDate);
                   setDateControlOpen((open) => !open);
                 }}
               >
-                ទៅកាន់កាលបរិច្ឆេទ
+                <span className="date-control-label">ទៅកាន់កាលបរិច្ឆេទ</span>
                 <span className={`date-control-chevron${dateControlOpen ? " expanded" : ""}`} aria-hidden="true">
                   <svg viewBox="0 0 16 16" focusable="false">
                     <path d="m4 6 4 4 4-4" />
