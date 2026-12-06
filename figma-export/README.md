@@ -1,6 +1,6 @@
 # Export the calendar to Figma
 
-The web app exports a JSON snapshot. The local Figma plugin turns that snapshot into editable desktop and mobile frames; the plugin does not upload data to a server.
+The local Figma plugin turns a compatible JSON snapshot into editable desktop and mobile frames; the plugin does not upload data to a server. The web app does not currently provide a snapshot download button.
 
 ## Set up the local plugin once
 
@@ -10,10 +10,9 @@ The web app exports a JSON snapshot. The local Figma plugin turns that snapshot 
 
 ## Export and import a design
 
-1. Run the calendar app and select the month, date, and theme to export.
-2. Click **នាំចេញសម្រាប់ Figma** below the calendar. The browser downloads a `dong-gong-calendar-figma-*.json` snapshot.
-3. In Figma Desktop, run **Dong Gong Calendar Importer**, select the downloaded JSON, then click **Import editable frames**.
-4. The plugin adds editable desktop and mobile frames to the current page. Use Figma's **File → Save local copy** to save a `.fig` file.
+1. Prepare a compatible JSON snapshot using the `dong-gong-calendar-figma` format (version `1`).
+2. In Figma Desktop, run **Dong Gong Calendar Importer**, select the JSON snapshot, then click **Import editable frames**.
+3. The plugin adds editable desktop and mobile frames to the current page. Use Figma's **File → Save local copy** to save a `.fig` file.
 
 The plugin needs only local file access supplied by its UI and declares no network access. Figma must have a Khmer system font installed to display Khmer text in editable text layers. Install **Battambang** or **Noto Sans Khmer** on the computer running Figma, restart Figma, and run the importer again. The importer will report an error rather than silently substitute a font that cannot show Khmer characters.
 

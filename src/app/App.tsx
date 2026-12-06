@@ -1,20 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CalendarGrid, getVisibleCalendarDates, weekdays } from "../components/CalendarGrid";
+import { CalendarGrid } from "../components/CalendarGrid";
 import { DayMeaningCard } from "../components/DayMeaningCard";
 import {
   dateKey,
   fromDateInput,
   formatKhmerDate,
-  formatKhmerDateWithWeekday,
   getBaZiDate,
-  getLunarMonthBranch,
   withClampedDay,
 } from "../lib/bazi-calendar";
 import { deleteSavedDate, readSavedDates, saveDate, type SavedDate } from "../lib/db";
 import { findDongGongRecord, loadDongGongRecords } from "../lib/dong-gong-loader";
 import {
-  getBaZiElementKey,
-  getRatingFilterKey,
   ratingFilters,
   type RatingFilterKey,
 } from "../lib/dong-gong-rating";
@@ -24,14 +20,6 @@ const monthNames = [
   "មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា",
   "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ",
 ];
-
-const elementDetails = [
-  { key: "wood", icon: "🌲", name: "ឈើ" },
-  { key: "fire", icon: "🔥", name: "ភ្លើង" },
-  { key: "earth", icon: "⛰️", name: "ដី" },
-  { key: "metal", icon: "🪙", name: "មាស" },
-  { key: "water", icon: "💧", name: "ទឹក" },
-] as const;
 
 function monthStart(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), 1);
@@ -174,95 +162,6 @@ export default function App() {
     draftDate.getMonth() + 1,
     0,
   ).getDate();
-
-  const exportForFigma = () => {
-    const snapshot = {
-      format: "dong-gong-calendar-figma",
-      version: 1,
-      theme,
-      monthTitle: `${monthNames[viewMonth.getMonth()]} ${viewMonth.getFullYear()}`,
-      selectedDate: formatKhmerDateWithWeekday(selectedDate),
-      selectedDateISO: dateKey(selectedDate),
-      savedDatesCount: savedDates.length,
-      savedDatesOpen,
-      dateControlOpen,
-      mobileMeaningOpen,
-      dataStatus,
-      dataError,
-      savedDatesError,
-      ratingFilter,
-      ratingFilterLabel: ratingFilters.find((filter) => filter.key === ratingFilter)?.label ?? "ទាំងអស់",
-      savedDates: savedDates.map((savedDate) => {
-        const date = fromDateInput(savedDate.date);
-        return {
-          date: savedDate.date,
-          label: date ? formatKhmerDateWithWeekday(date) : savedDate.date,
-          note: savedDate.note,
-        };
-      }),
-      weekdays,
-      days: getVisibleCalendarDates(viewMonth).map((date) => {
-        const bazi = getBaZiDate(date);
-        const record = findDongGongRecord(records, bazi);
-        const rating = record?.elements_rating[
-          getBaZiElementKey(bazi.stemElementKhmer)
-        ];
-        const ratingFilterKey = getRatingFilterKey(rating?.emoji);
-        return {
-          key: dateKey(date),
-          day: date.getDate(),
-          baziName: bazi.displayNameKhmer,
-          chineseName: `${bazi.chineseName} · ${bazi.branchPinyin}`,
-          ratingEmoji: rating?.emoji ?? "",
-          ratingLabel: rating?.label_khmer ?? "",
-          ratingFilterKey,
-          ratingMatchesFilter: ratingFilter === "all" || ratingFilterKey === ratingFilter,
-          selected: dateKey(date) === dateKey(selectedDate),
-          today: dateKey(date) === dateKey(today),
-          outsideMonth: date.getMonth() !== viewMonth.getMonth(),
-          saved: savedDateKeys.has(dateKey(date)),
-        };
-      }),
-      meaning: {
-        date: formatKhmerDateWithWeekday(selectedDate),
-        monthBranch: getLunarMonthBranch(selectedBazi.lunarMonth).khmer,
-        dayName: selectedBazi.displayNameKhmer,
-        focusedElement: selectedBazi.stemElementKhmer,
-        lunarDetails: `ឆ្នាំ ${selectedBazi.lunarYear} · ខែ ${selectedBazi.lunarMonth} · ថ្ងៃ ${selectedBazi.lunarDay}`,
-        chineseName: `${selectedBazi.chineseName} (${selectedBazi.branchPinyin})`,
-        officer: selectedRecord
-          ? `${selectedRecord.day_officer.khmer} (${selectedRecord.day_officer.pinyin} ${selectedRecord.day_officer.chinese})`
-          : "",
-        rating: selectedRecord
-          ? selectedRecord.elements_rating[
-            getBaZiElementKey(selectedBazi.stemElementKhmer)
-          ].label_khmer
-          : "មិនមានកំណត់ត្រា",
-        originalText: selectedRecord?.original_book_text ?? "",
-        note: selectedSavedDate?.note ?? "",
-        saved: Boolean(selectedSavedDate),
-        elements: elementDetails.map((element) => {
-          const rating = selectedRecord?.elements_rating[element.key];
-          return {
-            ...element,
-            rating: rating?.label_khmer ?? "—",
-            score: rating?.score ?? 0,
-          };
-        }),
-      },
-    };
-    const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `dong-gong-calendar-figma-${dateKey(selectedDate)}.json`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
 
   return (
     <main className="app-shell">
@@ -494,12 +393,12 @@ export default function App() {
             </div>
             <p>ថ្ងៃដែលបានជ្រើស៖ {formatKhmerDate(selectedDate)}</p>
           </div>
-          <div className="calendar-export-row">
+          {/* <div className="calendar-export-row">
             <button type="button" className="figma-export-button" onClick={exportForFigma}>
               នាំចេញសម្រាប់ Figma
             </button>
             <span>នាំចូល JSON ក្នុង Figma Desktop plugin</span>
-          </div>
+          </div> */}
         </section>
         <aside className="desktop-meaning">
           <DayMeaningCard

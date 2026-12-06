@@ -137,6 +137,20 @@ export function getLunarMonthBranch(monthNumber: number) {
   return branches[lunarMonthBranches[monthNumber - 1]];
 }
 
+export function formatLunarBaZiPillarsKhmer(date: BaZiDate): string {
+  const yearCycleIndex = ((date.lunarYear - 4) % 60 + 60) % 60;
+  const yearStemIndex = yearCycleIndex % 10;
+  const yearBranchIndex = yearCycleIndex % 12;
+  const monthStemIndex = (
+    (yearStemIndex % 5) * 2 + 2 + date.lunarMonth - 1
+  ) % 10;
+  const monthBranchIndex = lunarMonthBranches[date.lunarMonth - 1];
+  const formatPillar = (stemIndex: number, branchIndex: number) =>
+    `${stems[stemIndex].element}${stems[stemIndex].polarity} ${branches[branchIndex].khmer}`;
+
+  return `ថ្ងៃ${formatPillar(date.stemIndex, date.branchIndex)} · ខែ${formatPillar(monthStemIndex, monthBranchIndex)} · ឆ្នាំ${formatPillar(yearStemIndex, yearBranchIndex)}`;
+}
+
 export function formatKhmerDate(date: Date): string {
   if (!Number.isFinite(date.getTime())) throw new RangeError("Invalid calendar date.");
   return `ថ្ងៃទី${date.getDate()} ខែ${khmerMonths[date.getMonth()]} ឆ្នាំ${date.getFullYear()}`;

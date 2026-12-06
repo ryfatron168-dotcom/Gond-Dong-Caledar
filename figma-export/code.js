@@ -296,7 +296,7 @@ function drawMeaning(parent, x, y, width, meaning, palette, font, compact) {
   addText(parent, meaning.date, x + inset, y + inset + 23, compact ? 16 : 21, palette.text, font, contentWidth, true);
   addText(
     parent,
-    `ខែ ${meaning.monthBranch}  |  ថ្ងៃ ${meaning.dayName}`,
+    meaning.pillars || `ខែ ${meaning.monthBranch}  |  ថ្ងៃ ${meaning.dayName}`,
     x + inset,
     y + inset + (compact ? 55 : 63),
     compact ? 13 : 17,

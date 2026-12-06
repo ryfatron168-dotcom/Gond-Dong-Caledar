@@ -2,7 +2,7 @@ import { readAllRecords, replaceRecords } from "./db";
 import { getLunarMonthBranch, type BaZiDate } from "./bazi-calendar";
 import type { DongGongRecord } from "./dong-gong-types";
 
-const DATA_URL = "/data/dong_gong_master_v4.json";
+const DATA_URL = `${import.meta.env.BASE_URL}data/dong_gong_master_v4.json`;
 
 function isRecord(value: unknown): value is DongGongRecord {
   if (typeof value !== "object" || value === null) return false;

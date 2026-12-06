@@ -12,7 +12,7 @@ The app validates its record count, unique IDs, and unique lunar-month/day-branc
 
 See [INSTALL.md](./INSTALL.md) for Windows setup, production/offline testing, and installation instructions for Desktop, Android, and iOS.
 
-To create editable Figma frames from the current calendar view, use **នាំចេញសម្រាប់ Figma** in the app and follow the local plugin steps in [figma-export/README.md](./figma-export/README.md).
+The local Figma importer can create editable frames from a compatible JSON snapshot. The app does not currently provide a snapshot download button; see [figma-export/README.md](./figma-export/README.md) for plugin details.
 
 ## Install and run
 
@@ -25,6 +25,30 @@ npm run dev
 ```
 
 Open the local Vite URL shown in the terminal. The PWA service worker is enabled in development (`vite-plugin-pwa` development mode is opt-in only, so offline behavior should be verified against a production preview).
+
+## Install on another localhost port
+
+Build the production app, then start the preview server on a port such as `4174`:
+
+```powershell
+npm run build
+npm run preview -- --host 127.0.0.1 --port 1122 --strictPort
+```
+
+Keep the terminal running and open `http://localhost:1122` in Chrome or Edge. Use the browser's **Install app** icon or menu to install it. `--strictPort` makes the server report an error if that port is already in use; choose another port if needed.
+
+Each port is a separate browser origin, so installed copies on different ports have separate saved dates, notes, and settings.
+
+## Host on GitHub Pages
+
+The included `.github/workflows/deploy.yml` builds and deploys the app to GitHub Pages whenever code is pushed to `main`. For free hosting, use a public GitHub repository; Pages access for private repositories depends on your GitHub plan.
+
+1. Push this project to a GitHub repository on the `main` branch.
+2. In the repository, open **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. Open the **Actions** tab and wait for **Deploy to GitHub Pages** to finish. Open the published URL shown by the workflow.
+
+The workflow sets Vite's base path to the repository name, so project sites (for example, `https://USERNAME.github.io/REPOSITORY/`) load their assets correctly. Saved dates and notes stay in each visitor's browser; they are not stored by GitHub Pages.
 
 ## Build and verify offline
 

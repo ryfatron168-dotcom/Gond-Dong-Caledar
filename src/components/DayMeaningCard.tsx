@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   dateKey,
   formatKhmerDateWithWeekday,
+  formatLunarBaZiPillarsKhmer,
   getBaZiDate,
   getLunarMonthBranch,
 } from "../lib/bazi-calendar";
@@ -72,8 +73,8 @@ export function DayMeaningCard({
     printDocument.documentElement.dataset.theme = document.documentElement.dataset.theme ?? "dark";
 
     const style = printDocument.createElement("style");
-    const regularFontUrl = new URL("/fonts/Battambang-Regular.woff2", window.location.origin).href;
-    const boldFontUrl = new URL("/fonts/Battambang-Bold.woff2", window.location.origin).href;
+    const regularFontUrl = new URL(`${import.meta.env.BASE_URL}fonts/Battambang-Regular.woff2`, window.location.origin).href;
+    const boldFontUrl = new URL(`${import.meta.env.BASE_URL}fonts/Battambang-Bold.woff2`, window.location.origin).href;
     style.textContent = `
       @font-face { font-family: "Battambang PDF"; src: url("${regularFontUrl}") format("woff2"); font-weight: 400; }
       @font-face { font-family: "Battambang PDF"; src: url("${boldFontUrl}") format("woff2"); font-weight: 700; }
@@ -85,7 +86,7 @@ export function DayMeaningCard({
       .eyebrow { margin: 0 0 5px; color: var(--gold); font-size: 12px; font-weight: 700; }
       h1 { margin: 0; font-size: 25px; line-height: 1.5; }
       .secondary { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
-      .bazi-lines { margin: 8px 0 0; color: var(--gold-bright); font-size: 16px; font-weight: 700; }
+      .bazi-month-line { display: block; margin: 4px 0 0; color: var(--gold-bright); font-size: 19px; font-weight: 700; line-height: 1.5; }
       .officer, .rating, .section { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
       .officer strong, .rating strong { color: var(--gold-bright); }
       .label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 12px; }
@@ -118,17 +119,13 @@ export function DayMeaningCard({
     heading.textContent = formatKhmerDateWithWeekday(date);
     header.appendChild(heading);
     const baziLines = printDocument.createElement("p");
-    baziLines.className = "bazi-lines";
-    baziLines.textContent = `ខែ ${monthBranch.khmer}  |  ថ្ងៃ ${bazi.displayNameKhmer}`;
+    baziLines.className = "bazi-month-line";
+    baziLines.textContent = formatLunarBaZiPillarsKhmer(bazi);
     header.appendChild(baziLines);
     const lunarDetails = printDocument.createElement("p");
     lunarDetails.className = "secondary";
     lunarDetails.textContent = `ឆ្នាំ ${bazi.lunarYear} · ខែ ${bazi.lunarMonth} ${monthBranch.khmer} · ថ្ងៃ ${bazi.lunarDay}`;
     header.appendChild(lunarDetails);
-    const chineseDetails = printDocument.createElement("p");
-    chineseDetails.className = "secondary";
-    chineseDetails.textContent = `${bazi.chineseName} (${bazi.branchPinyin})`;
-    header.appendChild(chineseDetails);
     main.appendChild(header);
 
     const addSection = (title: string, content: Node) => {
@@ -231,12 +228,10 @@ export function DayMeaningCard({
           <div>
             <p className="eyebrow">日 · ដុងហ្គុង</p>
             <h2 id={mobile ? "mobile-meaning-title" : "meaning-title"}>{formatKhmerDateWithWeekday(date)}</h2>
-            <span className="bazi-month-line">ខែ {monthBranch.khmer}</span>&nbsp; | &nbsp;
-            <span className="bazi-day-line">ថ្ងៃ {bazi.displayNameKhmer}</span>
+            <span className="bazi-month-line">{formatLunarBaZiPillarsKhmer(bazi)}</span>
             <p className="secondary-line">
               {`ឆ្នាំ ${bazi.lunarYear} · ខែ ${bazi.lunarMonth} ${monthBranch.khmer} · ថ្ងៃ ${bazi.lunarDay}`}
             </p>
-            <p className="secondary-line">{bazi.chineseName} ({bazi.branchPinyin})</p>
           </div>
           {mobile && <button className="icon-button mobile-close" type="button" onClick={onClose} aria-label="បិទកាត">×</button>}
         </div>

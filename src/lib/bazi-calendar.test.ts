@@ -4,6 +4,7 @@ import {
   fromDateInput,
   formatKhmerDate,
   formatKhmerDateWithWeekday,
+  formatLunarBaZiPillarsKhmer,
   getBaZiDate,
   getLunarMonthBranch,
   withClampedDay,
@@ -50,6 +51,12 @@ describe("BaZi calendar", () => {
   it("formats meaning-card dates with the Khmer weekday", () => {
     expect(formatKhmerDateWithWeekday(new Date(2026, 11, 6))).toBe(
       "ថ្ងៃអាទិត្យ ទី6 ខែធ្នូ ឆ្នាំ2026",
+    );
+  });
+
+  it("formats day, lunar month, and lunar year pillars in Khmer", () => {
+    expect(formatLunarBaZiPillarsKhmer(getBaZiDate(new Date(2024, 1, 10)))).toBe(
+      "ថ្ងៃឈើ+ រោង · ខែភ្លើង+ ខាល · ឆ្នាំឈើ+ រោង",
     );
   });
 
