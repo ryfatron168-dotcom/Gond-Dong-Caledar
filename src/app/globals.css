@@ -1147,7 +1147,7 @@ input:focus-visible {
   }
   .weekday {
     padding: 5px 0 7px;
-    font-size: 13px;
+    font-size: 12px;
   }
   .calendar-grid {
     gap: 3px;
