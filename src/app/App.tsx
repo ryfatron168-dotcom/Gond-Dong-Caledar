@@ -12,7 +12,12 @@ import {
 } from "../lib/bazi-calendar";
 import { deleteSavedDate, readSavedDates, saveDate, type SavedDate } from "../lib/db";
 import { findDongGongRecord, loadDongGongRecords } from "../lib/dong-gong-loader";
-import { getBaZiElementKey } from "../lib/dong-gong-rating";
+import {
+  getBaZiElementKey,
+  getRatingFilterKey,
+  ratingFilters,
+  type RatingFilterKey,
+} from "../lib/dong-gong-rating";
 import type { DataStatus, DongGongRecord } from "../lib/dong-gong-types";
 
 const monthNames = [
@@ -50,6 +55,7 @@ export default function App() {
   const [dateControlOpen, setDateControlOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [mobileMeaningOpen, setMobileMeaningOpen] = useState(false);
+  const [ratingFilter, setRatingFilter] = useState<RatingFilterKey>("all");
 
   useEffect(() => {
     const storedTheme = localStorage.getItem("dong-gong-theme");
@@ -184,6 +190,8 @@ export default function App() {
       dataStatus,
       dataError,
       savedDatesError,
+      ratingFilter,
+      ratingFilterLabel: ratingFilters.find((filter) => filter.key === ratingFilter)?.label ?? "ទាំងអស់",
       savedDates: savedDates.map((savedDate) => {
         const date = fromDateInput(savedDate.date);
         return {
@@ -199,6 +207,7 @@ export default function App() {
         const rating = record?.elements_rating[
           getBaZiElementKey(bazi.stemElementKhmer)
         ];
+        const ratingFilterKey = getRatingFilterKey(rating?.emoji);
         return {
           key: dateKey(date),
           day: date.getDate(),
@@ -206,6 +215,8 @@ export default function App() {
           chineseName: `${bazi.chineseName} · ${bazi.branchPinyin}`,
           ratingEmoji: rating?.emoji ?? "",
           ratingLabel: rating?.label_khmer ?? "",
+          ratingFilterKey,
+          ratingMatchesFilter: ratingFilter === "all" || ratingFilterKey === ratingFilter,
           selected: dateKey(date) === dateKey(selectedDate),
           today: dateKey(date) === dateKey(today),
           outsideMonth: date.getMonth() !== viewMonth.getMonth(),
@@ -451,11 +462,30 @@ export default function App() {
             </div>
           )}
 
+          <fieldset className="rating-filter">
+            <legend>បន្លិចថ្ងៃតាមការវាយតម្លៃ</legend>
+            <div className="rating-filter-options">
+              {ratingFilters.map((filter) => (
+                <button
+                  key={filter.key}
+                  className={`rating-filter-option${ratingFilter === filter.key ? " active" : ""}`}
+                  type="button"
+                  aria-pressed={ratingFilter === filter.key}
+                  onClick={() => setRatingFilter(filter.key)}
+                >
+                  {filter.label}
+                </button>
+              ))}
+            </div>
+            <span className="rating-filter-hint">ថ្ងៃដែលត្រូវគ្នានឹងត្រូវបានបន្លិច</span>
+          </fieldset>
+
           <CalendarGrid
             month={viewMonth}
             selectedDate={selectedDate}
             records={records}
             savedDateKeys={savedDateKeys}
+            ratingFilter={ratingFilter}
             onSelectDate={selectDate}
           />
           <div className="calendar-footnote">

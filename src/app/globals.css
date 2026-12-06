@@ -190,6 +190,13 @@ button:focus-visible, input:focus-visible {
 .data-notice.loading { opacity: 0.8; }
 .data-notice.invalid { border-color: var(--error-border); }
 .data-notice.invalid strong { color: var(--error); }
+.rating-filter { min-width: 0; margin: 0 0 12px; padding: 8px 10px 9px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.rating-filter legend { padding: 0 5px; color: var(--muted); font-size: 11px; font-weight: 700; }
+.rating-filter-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.rating-filter-option { min-height: 32px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-raised); color: var(--text); font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; transition: background 140ms ease, color 140ms ease, border-color 140ms ease; }
+.rating-filter-option:hover { border-color: var(--gold); }
+.rating-filter-option.active { border-color: var(--gold); background: var(--selected-day); color: var(--gold-bright); box-shadow: inset 0 0 0 1px var(--selected-day-inset); }
+.rating-filter-hint { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
 
 .calendar-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 12px; box-shadow: var(--shadow); }
 .weekday-row, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
@@ -221,6 +228,9 @@ button:focus-visible, input:focus-visible {
 .day-cell.selected { background: var(--selected-day); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--selected-day-inset); }
 .day-cell.today .date-number { color: var(--gold-bright); }
 .day-cell.saved { border-color: rgba(212, 175, 55, 0.42); }
+.day-cell.rating-match:not(.selected) { background: var(--selected-day); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--selected-day-inset); }
+.day-cell.rating-dimmed:not(.selected) { opacity: 0.38; }
+.day-cell.outside-month.rating-match:not(.selected) { opacity: 0.76; }
 .saved-day-marker { position: absolute; right: 6px; bottom: 5px; font-size: 10px; }
 .date-number { font-size: 16px; line-height: 1.1; font-weight: 700; }
 .bazi-name { display: block; width: 100%; overflow: hidden; color: var(--text); font-weight: 700; font-size: clamp(10px, 1vw, 14px); line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
@@ -374,6 +384,10 @@ button:focus-visible, input:focus-visible {
   .apply-date-button { grid-column: 1 / -1; }
   .date-picker-direct { align-items: stretch; flex-direction: column; gap: 5px; }
   .date-picker-direct label { font-size: 13px; }
+  .rating-filter { padding: 8px; }
+  .rating-filter-options { gap: 5px; }
+  .rating-filter-option { min-height: 34px; padding: 5px 8px; font-size: 11px; }
+  .rating-filter-hint { font-size: 11px; }
   .date-picker-direct input { width: 100%; }
   .date-select { font-size: 14px; }
   .calendar-footnote { font-size: 12px; }

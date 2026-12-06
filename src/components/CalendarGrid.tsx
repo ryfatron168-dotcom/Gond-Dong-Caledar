@@ -1,6 +1,10 @@
 import { dateKey, getBaZiDate } from "../lib/bazi-calendar";
 import { findDongGongRecord } from "../lib/dong-gong-loader";
-import { getBaZiElementKey } from "../lib/dong-gong-rating";
+import {
+  getBaZiElementKey,
+  getRatingFilterKey,
+  type RatingFilterKey,
+} from "../lib/dong-gong-rating";
 import type { DongGongRecord } from "../lib/dong-gong-types";
 
 type CalendarGridProps = {
@@ -8,6 +12,7 @@ type CalendarGridProps = {
   selectedDate: Date;
   records: DongGongRecord[];
   savedDateKeys: ReadonlySet<string>;
+  ratingFilter: RatingFilterKey;
   onSelectDate: (date: Date) => void;
 };
 
@@ -29,6 +34,7 @@ export function CalendarGrid({
   selectedDate,
   records,
   savedDateKeys,
+  ratingFilter,
   onSelectDate,
 }: CalendarGridProps) {
   const dates = getVisibleCalendarDates(month);
@@ -52,9 +58,12 @@ export function CalendarGrid({
           const isToday = dateKey(date) === dateKey(new Date());
           const isOutsideMonth = date.getMonth() !== month.getMonth();
           const isSaved = savedDateKeys.has(dateKey(date));
+          const ratingFilterKey = getRatingFilterKey(elementRating?.emoji);
+          const matchesFilter = ratingFilter === "all" || ratingFilterKey === ratingFilter;
+          const isDimmedByFilter = ratingFilter !== "all" && !matchesFilter && !isSelected;
           return (
             <button
-              className={`day-cell${isSelected ? " selected" : ""}${isToday ? " today" : ""}${isOutsideMonth ? " outside-month" : ""}${isSaved ? " saved" : ""}`}
+              className={`day-cell${isSelected ? " selected" : ""}${isToday ? " today" : ""}${isOutsideMonth ? " outside-month" : ""}${isSaved ? " saved" : ""}${ratingFilter !== "all" && matchesFilter ? " rating-match" : ""}${isDimmedByFilter ? " rating-dimmed" : ""}`}
               key={dateKey(date)}
               type="button"
               onClick={() => onSelectDate(date)}

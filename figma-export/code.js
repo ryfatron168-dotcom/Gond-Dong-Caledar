@@ -110,10 +110,12 @@ function drawCalendar(parent, x, y, width, snapshot, palette, font, compact) {
     const cellY = gridY + row * (cellHeight + gap);
     const fill = day.selected
       ? palette.selected
-      : day.outsideMonth
+      : snapshot.ratingFilter !== "all" && day.ratingMatchesFilter
+        ? palette.selected
+        : day.outsideMonth
         ? palette.outside
         : palette.soft;
-    addFrame(
+    const cell = addFrame(
       parent,
       `Calendar day ${day.key}`,
       cellX,
@@ -124,6 +126,9 @@ function drawCalendar(parent, x, y, width, snapshot, palette, font, compact) {
       compact ? 7 : 10,
       day.selected ? palette.gold : palette.border,
     );
+    if (snapshot.ratingFilter !== "all" && !day.ratingMatchesFilter && !day.selected) {
+      cell.opacity = 0.4;
+    }
     addText(
       parent,
       day.day,
@@ -185,6 +190,34 @@ function drawCalendar(parent, x, y, width, snapshot, palette, font, compact) {
     }
   });
   return gridY + Math.ceil(snapshot.days.length / 7) * (cellHeight + gap);
+}
+
+function drawRatingFilters(parent, x, y, width, snapshot, palette, font, compact) {
+  const options = [
+    { key: "all", label: "ទាំងអស់" },
+    { key: "excellent", label: "⭐ ល្អណាស់" },
+    { key: "good", label: "👍 ល្អ" },
+    { key: "medium", label: "😎 មធ្យម" },
+    { key: "poor", label: "👎 មិនសូវល្អ" },
+    { key: "forbidden", label: "❌ ហាម" },
+  ];
+  addText(parent, "បន្លិចថ្ងៃតាមការវាយតម្លៃ", x, y, compact ? 9 : 11, palette.muted, font, width, true);
+  const gap = 5;
+  const rowHeight = compact ? 28 : 30;
+  let currentX = x;
+  let currentY = y + (compact ? 17 : 20);
+  options.forEach((option) => {
+    const buttonWidth = Math.min(width, Math.max(compact ? 48 : 58, option.label.length * (compact ? 5 : 6) + 18));
+    if (currentX > x && currentX + buttonWidth > x + width) {
+      currentX = x;
+      currentY += rowHeight + gap;
+    }
+    const active = option.key === snapshot.ratingFilter;
+    addFrame(parent, `Rating filter ${option.key}`, currentX, currentY, buttonWidth, rowHeight, active ? palette.selected : palette.surface, rowHeight / 2, active ? palette.gold : palette.border);
+    addText(parent, option.label, currentX + 7, currentY + (compact ? 7 : 8), compact ? 8 : 9, active ? palette.bright : palette.text, font, buttonWidth - 14, true);
+    currentX += buttonWidth + gap;
+  });
+  return currentY + rowHeight + (compact ? 15 : 17);
 }
 
 function drawDatePicker(parent, x, y, width, snapshot, palette, font, compact) {
@@ -345,6 +378,7 @@ function makeDesktop(snapshot, palette, font, x) {
   addText(frame, "ជ្រើសរើសថ្ងៃល្អ", 34, 114, 30, palette.text, font, 650, true);
   addText(frame, "ប្រតិទិនជ្រើសវេលាហុងស៊ុយ ដុងហ្គុង", 34, 158, 14, palette.muted, font, 650, false);
   const extraPanelHeight =
+    60 +
     (snapshot.dateControlOpen ? 122 : 0) +
     (snapshot.savedDatesOpen ? 270 : 0) +
     (snapshot.dataStatus && snapshot.dataStatus !== "ready" ? 64 : 0);
@@ -371,6 +405,7 @@ function makeDesktop(snapshot, palette, font, x) {
     contentY = drawSavedDates(frame, leftX, contentY, innerWidth, snapshot, palette, font, false) + 10;
   }
   contentY = drawNotice(frame, leftX, contentY, innerWidth, snapshot, palette, font, false) + 8;
+  contentY = drawRatingFilters(frame, leftX, contentY, innerWidth, snapshot, palette, font, false);
   const calendarBottom = drawCalendar(frame, leftX, contentY, innerWidth, snapshot, palette, font, false);
   const footerY = calendarBottom + 12;
   addText(frame, `ថ្ងៃដែលបានជ្រើស៖ ${snapshot.selectedDate}`, leftX, footerY, 10, palette.muted, font, innerWidth, false);
@@ -399,6 +434,7 @@ function makeMobile(snapshot, palette, font, x) {
   addText(frame, "ជ្រើសរើសថ្ងៃល្អ", 16, 91, 23, palette.text, font, 350, true);
   addText(frame, "ប្រតិទិនជ្រើសវេលាហុងស៊ុយ ដុងហ្គុង", 16, 123, 11, palette.muted, font, 350, false);
   const extraPanelHeight =
+    54 +
     (snapshot.dateControlOpen ? 110 : 0) +
     (snapshot.savedDatesOpen ? 170 : 0) +
     (snapshot.dataStatus && snapshot.dataStatus !== "ready" ? 60 : 0);
@@ -421,6 +457,7 @@ function makeMobile(snapshot, palette, font, x) {
     contentY = drawSavedDates(frame, 20, contentY, 350, snapshot, palette, font, true) + 8;
   }
   contentY = drawNotice(frame, 20, contentY, 350, snapshot, palette, font, true) + 6;
+  contentY = drawRatingFilters(frame, 20, contentY, 350, snapshot, palette, font, true);
   const calendarBottom = drawCalendar(frame, 20, contentY, 350, snapshot, palette, font, true);
   const footerY = calendarBottom + 8;
   addText(frame, `ថ្ងៃដែលបានជ្រើស៖ ${snapshot.selectedDate}`, 20, footerY, 9, palette.muted, font, 350, false);
