@@ -1,0 +1,12 @@
+{
+  "name": "Dong Gong Calendar Importer",
+  "id": "1711255900069135460",
+  "api": "1.0.0",
+  "editorType": ["figma"],
+  "main": "code.js",
+  "ui": "ui.html",
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  }
+}

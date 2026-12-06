@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 18px;
+        color: #292620;
+        background: #fdfbf7;
+        font: 13px Inter, Arial, sans-serif;
+      }
+      h1 { margin: 0 0 8px; font-size: 16px; }
+      p { margin: 0 0 14px; color: #756d62; line-height: 1.5; }
+      input { width: 100%; margin-bottom: 12px; }
+      button {
+        width: 100%;
+        padding: 9px 12px;
+        border: 0;
+        border-radius: 8px;
+        color: #fffefa;
+        background: #76520c;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:disabled { opacity: .5; cursor: default; }
+      #status { min-height: 18px; margin-top: 10px; font-size: 12px; }
+      #status.error { color: #a53d2d; }
+      #status.success { color: #386c43; }
+    </style>
+  </head>
+  <body>
+    <h1>Dong Gong Calendar</h1>
+    <p>Export a JSON snapshot from the web app, then select it here to create editable desktop and mobile frames. For Khmer text, install Battambang or Noto Sans Khmer on this computer and restart Figma first.</p>
+    <input id="snapshot" type="file" accept=".json,application/json" />
+    <button id="import" type="button" disabled>Import editable frames</button>
+    <div id="status" role="status"></div>
+    <script>
+      const input = document.getElementById("snapshot");
+      const button = document.getElementById("import");
+      const status = document.getElementById("status");
+      let selectedFile = null;
+
+      input.addEventListener("change", () => {
+        selectedFile = input.files && input.files[0];
+        button.disabled = !selectedFile;
+        status.className = "";
+        status.textContent = "";
+      });
+
+      button.addEventListener("click", async () => {
+        if (!selectedFile) return;
+        button.disabled = true;
+        status.className = "";
+        status.textContent = "Reading calendar snapshot...";
+        try {
+          const snapshot = JSON.parse(await selectedFile.text());
+          parent.postMessage({ pluginMessage: { type: "import", snapshot } }, "*");
+        } catch (error) {
+          status.className = "error";
+          status.textContent = error instanceof Error ? error.message : "Could not read the JSON file.";
+          button.disabled = false;
+        }
+      });
+
+      window.onmessage = (event) => {
+        const message = event.data && event.data.pluginMessage;
+        if (!message) return;
+        status.className = message.type === "error" ? "error" : "success";
+        status.textContent = message.message;
+        button.disabled = false;
+      };
+    </script>
+  </body>
+</html>

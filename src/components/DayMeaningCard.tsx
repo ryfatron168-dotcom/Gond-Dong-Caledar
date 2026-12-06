@@ -1,0 +1,329 @@
+import { useEffect, useState } from "react";
+import {
+  dateKey,
+  formatKhmerDateWithWeekday,
+  getBaZiDate,
+  getLunarMonthBranch,
+} from "../lib/bazi-calendar";
+import { getBaZiElementKey } from "../lib/dong-gong-rating";
+import type { DongGongRecord } from "../lib/dong-gong-types";
+
+type DayMeaningCardProps = {
+  date: Date;
+  record?: DongGongRecord;
+  onClose: () => void;
+  mobile?: boolean;
+  open?: boolean;
+  isSaved: boolean;
+  savedNote: string;
+  onSaveDate: (date: Date, note: string) => void;
+  onDeleteSavedDate: (date: Date) => void;
+};
+
+const elements = [
+  { key: "wood", icon: "🌲", khmer: "ឈើ" },
+  { key: "fire", icon: "🔥", khmer: "ភ្លើង" },
+  { key: "earth", icon: "⛰️", khmer: "ដី" },
+  { key: "metal", icon: "🪙", khmer: "មាស" },
+  { key: "water", icon: "💧", khmer: "ទឹក" },
+] as const;
+
+export function DayMeaningCard({
+  date,
+  record,
+  onClose,
+  mobile = false,
+  open = true,
+  isSaved,
+  savedNote,
+  onSaveDate,
+  onDeleteSavedDate,
+}: DayMeaningCardProps) {
+  const [noteDraft, setNoteDraft] = useState(savedNote);
+  const [pdfExportError, setPdfExportError] = useState("");
+  const bazi = getBaZiDate(date);
+  const monthBranch = getLunarMonthBranch(bazi.lunarMonth);
+  const focusedElementKey = getBaZiElementKey(bazi.stemElementKhmer);
+  const focusedRating = record?.elements_rating[focusedElementKey];
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (mobile && open && event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobile, onClose, open]);
+
+  useEffect(() => {
+    setNoteDraft(savedNote);
+  }, [date, savedNote]);
+
+  const exportMeaningAsPdf = () => {
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) {
+      setPdfExportError("សូមអនុញ្ញាតឲ្យបើកផ្ទាំងថ្មី រួចសាកល្បងម្ដងទៀត។");
+      return;
+    }
+
+    setPdfExportError("");
+    const printDocument = printWindow.document;
+    printDocument.title = `Dong Gong - ${dateKey(date)}`;
+    printDocument.documentElement.lang = "km";
+    printDocument.documentElement.dataset.theme = document.documentElement.dataset.theme ?? "dark";
+
+    const style = printDocument.createElement("style");
+    const regularFontUrl = new URL("/fonts/Battambang-Regular.woff2", window.location.origin).href;
+    const boldFontUrl = new URL("/fonts/Battambang-Bold.woff2", window.location.origin).href;
+    style.textContent = `
+      @font-face { font-family: "Battambang PDF"; src: url("${regularFontUrl}") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Battambang PDF"; src: url("${boldFontUrl}") format("woff2"); font-weight: 700; }
+      :root { color-scheme: light; --gold: #8a6413; --gold-bright: #76520c; --text: #292620; --muted: #756d62; --surface: #fffefa; --surface-raised: #f5efe6; --border: #e5ddcd; --selected-day: #f3ecd9; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 32px; color: var(--text); background: #fff; font: 14px "Battambang PDF", sans-serif; }
+      main { max-width: 760px; margin: 0 auto; }
+      header { padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+      .eyebrow { margin: 0 0 5px; color: var(--gold); font-size: 12px; font-weight: 700; }
+      h1 { margin: 0; font-size: 25px; line-height: 1.5; }
+      .secondary { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+      .bazi-lines { margin: 8px 0 0; color: var(--gold-bright); font-size: 16px; font-weight: 700; }
+      .officer, .rating, .section { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+      .officer strong, .rating strong { color: var(--gold-bright); }
+      .label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 12px; }
+      h2 { margin: 0 0 9px; font-size: 16px; }
+      .rating-value { font-size: 17px; font-weight: 700; }
+      .original-text { white-space: pre-wrap; margin: 0; line-height: 2; }
+      .elements { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+      .element { min-width: 0; padding: 10px 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-raised); text-align: center; }
+      .element.focused { border-color: var(--gold); background: var(--selected-day); }
+      .element-icon { font-size: 20px; }
+      .element-name, .element-rating, .element-score { display: block; margin-top: 3px; }
+      .element-name { font-weight: 700; }
+      .element-rating { color: var(--muted); font-size: 11px; }
+      .element-score { color: var(--gold-bright); font-size: 11px; font-weight: 700; }
+      .note { white-space: pre-wrap; margin: 0; line-height: 1.8; }
+      .empty { color: var(--muted); }
+      .pdf-footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; }
+      @page { size: A4; margin: 14mm; }
+      @media print { body { padding: 0; } .section, .officer, .rating, .element { break-inside: avoid; } }
+    `;
+    printDocument.head.appendChild(style);
+
+    const main = printDocument.createElement("main");
+    const header = printDocument.createElement("header");
+    const eyebrow = printDocument.createElement("p");
+    eyebrow.className = "eyebrow";
+    eyebrow.textContent = "日 · ដុងហ្គុង";
+    header.appendChild(eyebrow);
+    const heading = printDocument.createElement("h1");
+    heading.textContent = formatKhmerDateWithWeekday(date);
+    header.appendChild(heading);
+    const baziLines = printDocument.createElement("p");
+    baziLines.className = "bazi-lines";
+    baziLines.textContent = `ខែ ${monthBranch.khmer}  |  ថ្ងៃ ${bazi.displayNameKhmer}`;
+    header.appendChild(baziLines);
+    const lunarDetails = printDocument.createElement("p");
+    lunarDetails.className = "secondary";
+    lunarDetails.textContent = `ឆ្នាំ ${bazi.lunarYear} · ខែ ${bazi.lunarMonth} ${monthBranch.khmer} · ថ្ងៃ ${bazi.lunarDay}`;
+    header.appendChild(lunarDetails);
+    const chineseDetails = printDocument.createElement("p");
+    chineseDetails.className = "secondary";
+    chineseDetails.textContent = `${bazi.chineseName} (${bazi.branchPinyin})`;
+    header.appendChild(chineseDetails);
+    main.appendChild(header);
+
+    const addSection = (title: string, content: Node) => {
+      const section = printDocument.createElement("section");
+      section.className = "section";
+      const sectionTitle = printDocument.createElement("h2");
+      sectionTitle.textContent = title;
+      section.appendChild(sectionTitle);
+      section.appendChild(content);
+      main.appendChild(section);
+    };
+
+    if (record) {
+      const officer = printDocument.createElement("p");
+      officer.className = "officer";
+      officer.textContent = `ទេវតាប្រចាំថ្ងៃ៖ ${record.day_officer.khmer} (${record.day_officer.pinyin} ${record.day_officer.chinese})`;
+      main.appendChild(officer);
+
+      const ratingSection = printDocument.createElement("section");
+      ratingSection.className = "rating";
+      const ratingLabel = printDocument.createElement("span");
+      ratingLabel.className = "label";
+      ratingLabel.textContent = "ការវាយតម្លៃសរុប";
+      ratingSection.appendChild(ratingLabel);
+      const ratingValue = printDocument.createElement("strong");
+      ratingValue.className = "rating-value";
+      ratingValue.textContent = focusedRating?.label_khmer ?? "—";
+      ratingSection.appendChild(ratingValue);
+      main.appendChild(ratingSection);
+
+      const originalText = printDocument.createElement("p");
+      originalText.className = "original-text";
+      originalText.textContent = record.original_book_text;
+      addSection("✦ អត្ថបទដើមសំខាន់", originalText);
+
+      const elementsGrid = printDocument.createElement("div");
+      elementsGrid.className = "elements";
+      elements.forEach((element) => {
+        const rating = record.elements_rating[element.key];
+        const card = printDocument.createElement("div");
+        card.className = `element${element.key === focusedElementKey ? " focused" : ""}`;
+        const icon = printDocument.createElement("span");
+        icon.className = "element-icon";
+        icon.textContent = element.icon;
+        card.appendChild(icon);
+        const name = printDocument.createElement("span");
+        name.className = "element-name";
+        name.textContent = element.khmer;
+        card.appendChild(name);
+        const label = printDocument.createElement("span");
+        label.className = "element-rating";
+        label.textContent = rating.label_khmer;
+        card.appendChild(label);
+        const score = printDocument.createElement("span");
+        score.className = "element-score";
+        score.textContent = `${rating.score}/5`;
+        card.appendChild(score);
+        elementsGrid.appendChild(card);
+      });
+      addSection("ធាតុទាំងប្រាំ", elementsGrid);
+    } else {
+      const unavailable = printDocument.createElement("p");
+      unavailable.className = "empty";
+      unavailable.textContent = "មិនមានកំណត់ត្រាសម្រាប់ថ្ងៃនេះទេ។";
+      addSection("អត្ថន័យថ្ងៃ", unavailable);
+    }
+
+    if (noteDraft.trim()) {
+      const note = printDocument.createElement("p");
+      note.className = "note";
+      note.textContent = noteDraft.trim();
+      addSection("ចំណាំ", note);
+    }
+
+    const footer = printDocument.createElement("footer");
+    footer.className = "pdf-footer";
+    const appName = printDocument.createElement("span");
+    appName.textContent = "ប្រតិទិនដុងហ្គុង · Dong Gong Calendar";
+    footer.appendChild(appName);
+    const credit = printDocument.createElement("span");
+    credit.textContent = "Credited By: RON RYFAT";
+    footer.appendChild(credit);
+    main.appendChild(footer);
+
+    printDocument.body.appendChild(main);
+    printWindow.setTimeout(() => printWindow.print(), 300);
+  };
+
+  if (mobile && !open) return null;
+
+  return (
+    <div
+      className={mobile ? "meaning-overlay mobile-meaning-overlay" : undefined}
+      onMouseDown={mobile ? (event) => {
+        if (event.target === event.currentTarget) onClose();
+      } : undefined}
+    >
+      <article className="meaning-card" role="dialog" aria-modal={mobile} aria-labelledby={mobile ? "mobile-meaning-title" : "meaning-title"}>
+        <div className="meaning-header">
+          <div>
+            <p className="eyebrow">日 · ដុងហ្គុង</p>
+            <h2 id={mobile ? "mobile-meaning-title" : "meaning-title"}>{formatKhmerDateWithWeekday(date)}</h2>
+            <span className="bazi-month-line">ខែ {monthBranch.khmer}</span>&nbsp; | &nbsp;
+            <span className="bazi-day-line">ថ្ងៃ {bazi.displayNameKhmer}</span>
+            <p className="secondary-line">
+              {`ឆ្នាំ ${bazi.lunarYear} · ខែ ${bazi.lunarMonth} ${monthBranch.khmer} · ថ្ងៃ ${bazi.lunarDay}`}
+            </p>
+            <p className="secondary-line">{bazi.chineseName} ({bazi.branchPinyin})</p>
+          </div>
+          {mobile && <button className="icon-button mobile-close" type="button" onClick={onClose} aria-label="បិទកាត">×</button>}
+        </div>
+        <div className="meaning-export-row">
+          <button type="button" className="pdf-export-button" onClick={exportMeaningAsPdf}>
+            នាំចេញជា PDF
+          </button>
+          {pdfExportError && <span className="pdf-export-error" role="alert">{pdfExportError}</span>}
+        </div>
+        <section className="saved-date-editor" aria-label="រក្សាទុកថ្ងៃនេះ">
+          <label htmlFor={`saved-note-${mobile ? "mobile" : "desktop"}-${dateKey(date)}`}>
+            ចំណាំ (ស្រេចចិត្ត)
+          </label>
+          <textarea
+            id={`saved-note-${mobile ? "mobile" : "desktop"}-${dateKey(date)}`}
+            value={noteDraft}
+            onChange={(event) => setNoteDraft(event.target.value)}
+            placeholder="បន្ថែមចំណាំសម្រាប់ថ្ងៃនេះ…"
+            rows={2}
+          />
+          <div className="saved-date-actions">
+            <button type="button" className="today-button" onClick={() => onSaveDate(date, noteDraft)}>
+              {isSaved ? "រក្សាទុកចំណាំ" : "រក្សាទុកថ្ងៃនេះ"}
+            </button>
+            {isSaved && (
+              <button type="button" className="saved-date-remove" onClick={() => onDeleteSavedDate(date)}>
+                លុបថ្ងៃដែលបានរក្សាទុក
+              </button>
+            )}
+          </div>
+        </section>
+        {record ? (
+          <>
+            <div className="officer-row">
+              <span>ទេវតាប្រចាំថ្ងៃ៖</span>
+              <strong>{record.day_officer.khmer}</strong>
+              <span className="secondary-tag">
+                ({record.day_officer.pinyin} {record.day_officer.chinese})
+              </span>
+            </div>
+            <div className="overall-rating">
+              {/* <span className="rating-seal">
+                {focusedRating?.emoji}
+              </span> */}
+              <div>
+                <span className="secondary-tag">ការវាយតម្លៃសរុប</span>
+                <strong>{focusedRating?.label_khmer}</strong>
+              </div>
+            </div>
+            <section className="original-text">
+              <h3><span aria-hidden="true">✦</span> អត្ថបទដើមសំខាន់</h3>
+              <p>{record.original_book_text}</p>
+            </section>
+            <section className="elements-section" aria-label="ការវាយតម្លៃធាតុទាំងប្រាំ">
+              <h3>ធាតុទាំងប្រាំ</h3>
+              <div className="elements-grid">
+                {elements.map((element) => {
+                  const rating = record.elements_rating[element.key];
+                  const isFocused = element.key === focusedElementKey;
+                  return (
+                    <div
+                      className={`element-rating${isFocused ? " focused" : ""}`}
+                      key={element.key}
+                    >
+                      <span className="element-icon" aria-hidden="true">{element.icon}</span>
+                      <span className="element-name">{element.khmer}</span>
+                      <strong>{rating.label_khmer}</strong>
+                      <span
+                        className="element-rating-score-badge"
+                        aria-label={`${rating.score} out of 5`}
+                      >
+                        {rating.score}/5
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          </>
+        ) : (
+          <div className="record-unavailable">
+            <span aria-hidden="true">◈</span>
+            <p>មិនមានកំណត់ត្រាសម្រាប់ថ្ងៃនេះទេ។</p>
+            <small>សូមផ្ទៀងផ្ទាត់ថាឯកសារទិន្នន័យមានគ្រប់ ១៤៤ កំណត់ត្រា។</small>
+          </div>
+        )}
+      </article>
+    </div>
+  );
+}

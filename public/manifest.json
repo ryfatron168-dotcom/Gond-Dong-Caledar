@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "ប្រតិទិនជ្រើសវេលាហុងស៊ុយ ដុងហ្គុង",
+  "short_name": "ដុងហ្គុង",
+  "description": "ប្រតិទិនហុងស៊ុយដុងហ្គុង សម្រាប់ប្រើក្រៅបណ្ដាញ",
+  "lang": "km",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#121214",
+  "theme_color": "#D4AF37",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
