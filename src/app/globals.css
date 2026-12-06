@@ -1066,7 +1066,8 @@ input:focus-visible {
 
 @media (max-width: 520px) {
   .app-shell {
-    padding: calc(10px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+    padding: calc(10px + env(safe-area-inset-top)) 12px
+      calc(14px + env(safe-area-inset-bottom));
   }
   .topbar {
     height: 57px;
@@ -1092,7 +1093,7 @@ input:focus-visible {
   }
   .saved-dates-toggle {
     padding: 7px 8px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .content-layout {
     padding-top: 8px;
@@ -1117,7 +1118,7 @@ input:focus-visible {
   .month-navigation h2 {
     flex: 1;
     min-width: 0;
-    font-size: 17px;
+    font-size: 18px;
   }
   .calendar-actions {
     flex: 0 0 auto;
@@ -1126,6 +1127,7 @@ input:focus-visible {
   .today-button,
   .date-control-button {
     min-height: 36px;
+    font-size: 14px;
   }
   .today-button {
     padding: 6px 10px;
@@ -1145,30 +1147,30 @@ input:focus-visible {
   }
   .weekday {
     padding: 5px 0 7px;
-    font-size: 11px;
+    font-size: 13px;
   }
   .calendar-grid {
     gap: 3px;
-    grid-template-rows: repeat(var(--calendar-rows), minmax(63px, 1fr));
+    grid-template-rows: repeat(var(--calendar-rows), minmax(65px, 1fr));
   }
   .day-cell {
-    min-height: 63px;
+    min-height: 65px;
     padding: 5px 3px;
     border-radius: 9px;
   }
   .date-number {
-    font-size: 15px;
+    font-size: 16px;
   }
   .bazi-name {
-    font-size: 12px;
+    font-size: 13px;
   }
   .bazi-chinese {
-    font-size: 10px;
+    font-size: 11px;
   }
   .rating-icon {
     top: 3px;
     right: 3px;
-    font-size: 9px;
+    font-size: 10px;
   }
   .rating-legend {
     gap: 6px 9px;
@@ -1219,9 +1221,9 @@ input:focus-visible {
   }
   .rating-filter-option {
     flex: 0 0 auto;
-    min-height: 30px;
+    min-height: 32px;
     padding: 4px 7px;
-    font-size: 10px;
+    font-size: 13px;
   }
   .rating-filter-hint {
     display: none;
@@ -1233,7 +1235,7 @@ input:focus-visible {
     font-size: 14px;
   }
   .calendar-footnote {
-    font-size: 12px;
+    font-size: 13px;
   }
   .calendar-export-row {
     align-items: flex-start;
