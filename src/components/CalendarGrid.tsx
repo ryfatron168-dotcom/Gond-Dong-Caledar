@@ -72,7 +72,8 @@ export function CalendarGrid({
             >
               <span className="date-number">{date.getDate()}</span>
               <span className="bazi-name">{bazi.displayNameKhmer}</span>
-              <span className="bazi-chinese">{bazi.chineseName} · {bazi.branchPinyin}</span>
+              <span className="bazi-chinese">{bazi.chineseName}</span>
+              {/* <span className="bazi-chinese">{bazi.chineseName} · {bazi.branchPinyin}</span> */}
               <span className="rating-icon" aria-hidden="true">{elementRating?.emoji}</span>
               {isSaved && <span className="saved-day-marker" aria-hidden="true">🔖</span>}
             </button>
