@@ -389,7 +389,7 @@ export default function App() {
             onSelectDate={selectDate}
           />
           <div className="calendar-footnote">
-            <p>បង្កើតដោយ៖ រ៉ូន រីហ្វាត់ - @{new Date().getFullYear()}</p>
+            <p>រៀបចំដោយ៖ រ៉ូន រីហ្វាត់</p>
             <p>ថ្ងៃដែលបានជ្រើស៖ {formatKhmerDate(selectedDate)}</p>
           </div>
           {/* <div className="calendar-export-row">
@@ -423,7 +423,7 @@ export default function App() {
         onDeleteSavedDate={handleDeleteSavedDate}
       />
       <footer className="app-footer">
-        <span>ប្រើក្រៅបណ្ដាញបាន · Offline ready</span>
+        <span>ប្រើក្រៅបណ្ដាញបាន · Offline ready - @{new Date().getFullYear()}</span>
       </footer>
     </main>
   );

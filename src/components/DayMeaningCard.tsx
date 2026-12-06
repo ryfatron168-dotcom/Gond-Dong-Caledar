@@ -233,36 +233,15 @@ export function DayMeaningCard({
               {`ឆ្នាំ ${bazi.lunarYear} · ខែ ${bazi.lunarMonth} ${monthBranch.khmer} · ថ្ងៃ ${bazi.lunarDay}`}
             </p>
           </div>
-          {mobile && <button className="icon-button mobile-close" type="button" onClick={onClose} aria-label="បិទកាត">×</button>}
-        </div>
-        <div className="meaning-export-row">
-          <button type="button" className="pdf-export-button" onClick={exportMeaningAsPdf}>
-            នាំចេញជា PDF
-          </button>
+          <div className="meaning-header-actions">
+            <button type="button" className="pdf-export-button" onClick={exportMeaningAsPdf}>
+              <span aria-hidden="true">↓</span>
+              PDF
+            </button>
+            {mobile && <button className="icon-button mobile-close" type="button" onClick={onClose} aria-label="បិទកាត">×</button>}
+          </div>
           {pdfExportError && <span className="pdf-export-error" role="alert">{pdfExportError}</span>}
         </div>
-        <section className="saved-date-editor" aria-label="រក្សាទុកថ្ងៃនេះ">
-          <label htmlFor={`saved-note-${mobile ? "mobile" : "desktop"}-${dateKey(date)}`}>
-            ចំណាំ (ស្រេចចិត្ត)
-          </label>
-          <textarea
-            id={`saved-note-${mobile ? "mobile" : "desktop"}-${dateKey(date)}`}
-            value={noteDraft}
-            onChange={(event) => setNoteDraft(event.target.value)}
-            placeholder="បន្ថែមចំណាំសម្រាប់ថ្ងៃនេះ…"
-            rows={2}
-          />
-          <div className="saved-date-actions">
-            <button type="button" className="today-button" onClick={() => onSaveDate(date, noteDraft)}>
-              {isSaved ? "រក្សាទុកចំណាំ" : "រក្សាទុកថ្ងៃនេះ"}
-            </button>
-            {isSaved && (
-              <button type="button" className="saved-date-remove" onClick={() => onDeleteSavedDate(date)}>
-                លុបថ្ងៃដែលបានរក្សាទុក
-              </button>
-            )}
-          </div>
-        </section>
         {record ? (
           <>
             <div className="officer-row">
@@ -318,6 +297,28 @@ export function DayMeaningCard({
             <small>សូមផ្ទៀងផ្ទាត់ថាឯកសារទិន្នន័យមានគ្រប់ ១៤៤ កំណត់ត្រា។</small>
           </div>
         )}
+        <section className="saved-date-editor" aria-label="រក្សាទុកថ្ងៃនេះ">
+          <label htmlFor={`saved-note-${mobile ? "mobile" : "desktop"}-${dateKey(date)}`}>
+            ចំណាំ
+          </label>
+          <textarea
+            id={`saved-note-${mobile ? "mobile" : "desktop"}-${dateKey(date)}`}
+            value={noteDraft}
+            onChange={(event) => setNoteDraft(event.target.value)}
+            placeholder="បន្ថែមចំណាំសម្រាប់ថ្ងៃនេះ…"
+            rows={2}
+          />
+          <div className="saved-date-actions">
+            <button type="button" className="today-button" onClick={() => onSaveDate(date, noteDraft)}>
+              {isSaved ? "រក្សាចំណាំ" : "រក្សាទុក"}
+            </button>
+            {isSaved && (
+              <button type="button" className="saved-date-remove" onClick={() => onDeleteSavedDate(date)}>
+                លុប
+              </button>
+            )}
+          </div>
+        </section>
       </article>
     </div>
   );
