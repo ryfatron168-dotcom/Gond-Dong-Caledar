@@ -1237,6 +1237,13 @@ input:focus-visible {
   .calendar-footnote {
     font-size: 13px;
   }
+  .calendar-footnote p:first-of-type {
+    margin-right: auto;
+  }
+  .calendar-footnote p:last-of-type {
+    margin-left: auto;
+    text-align: right;
+  }
   .calendar-export-row {
     align-items: flex-start;
     flex-direction: column;
@@ -1313,7 +1320,7 @@ input:focus-visible {
   }
   .app-footer {
     align-items: flex-start;
-    flex-direction: column;
+    flex-direction: row;
     gap: 4px;
     font-size: 11px;
   }

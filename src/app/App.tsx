@@ -389,9 +389,7 @@ export default function App() {
             onSelectDate={selectDate}
           />
           <div className="calendar-footnote">
-            <div className="rating-legend">
-              <span>⭐ ល្អណាស់</span><span>👍 ល្អ</span><span>😎 មធ្យម</span><span>👎 មិនសូវល្អ</span><span>❌ ហាម</span>
-            </div>
+            <p>បង្កើតដោយ៖ រ៉ូន រីហ្វាត់ - @{new Date().getFullYear()}</p>
             <p>ថ្ងៃដែលបានជ្រើស៖ {formatKhmerDate(selectedDate)}</p>
           </div>
           {/* <div className="calendar-export-row">
@@ -426,7 +424,6 @@ export default function App() {
       />
       <footer className="app-footer">
         <span>ប្រើក្រៅបណ្ដាញបាន · Offline ready</span>
-        <span>Credited By: RON RYFAT</span>
         {/* <span>子 · 丑 · 寅 · 卯 · 辰 · 巳 · 午 · 未 · 申 · 酉 · 戌 · 亥</span> */}
       </footer>
     </main>
