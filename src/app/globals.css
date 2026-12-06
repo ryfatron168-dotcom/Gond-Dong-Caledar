@@ -1223,7 +1223,7 @@ input:focus-visible {
     flex: 0 0 auto;
     min-height: 32px;
     padding: 4px 7px;
-    font-size: 13px;
+    font-size: 12px;
   }
   .rating-filter-hint {
     display: none;
