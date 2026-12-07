@@ -62,7 +62,9 @@ export function DayMeaningCard({
   const exportMeaningAsPdf = () => {
     const printWindow = window.open("", "_blank");
     if (!printWindow) {
-      setPdfExportError("សូមអនុញ្ញាតឲ្យបើកផ្ទាំងថ្មី ឬបើកក្នុង Safari រួចសាកល្បងម្ដងទៀត។");
+      setPdfExportError(
+        "សូមអនុញ្ញាតឲ្យបើកផ្ទាំងថ្មី ឬបើកក្នុង Safari រួចសាកល្បងម្ដងទៀត។",
+      );
       return;
     }
 
@@ -70,11 +72,18 @@ export function DayMeaningCard({
     const printDocument = printWindow.document;
     printDocument.title = `Dong Gong - ${dateKey(date)}`;
     printDocument.documentElement.lang = "km";
-    printDocument.documentElement.dataset.theme = document.documentElement.dataset.theme ?? "dark";
+    printDocument.documentElement.dataset.theme =
+      document.documentElement.dataset.theme ?? "dark";
 
     const style = printDocument.createElement("style");
-    const regularFontUrl = new URL(`${import.meta.env.BASE_URL}fonts/Battambang-Regular.woff2`, window.location.origin).href;
-    const boldFontUrl = new URL(`${import.meta.env.BASE_URL}fonts/Battambang-Bold.woff2`, window.location.origin).href;
+    const regularFontUrl = new URL(
+      `${import.meta.env.BASE_URL}fonts/Battambang-Regular.woff2`,
+      window.location.origin,
+    ).href;
+    const boldFontUrl = new URL(
+      `${import.meta.env.BASE_URL}fonts/Battambang-Bold.woff2`,
+      window.location.origin,
+    ).href;
     style.textContent = `
       @font-face { font-family: "Battambang PDF"; src: url("${regularFontUrl}") format("woff2"); font-weight: 400; }
       @font-face { font-family: "Battambang PDF"; src: url("${boldFontUrl}") format("woff2"); font-weight: 700; }
@@ -211,8 +220,35 @@ export function DayMeaningCard({
     main.appendChild(footer);
 
     printDocument.body.appendChild(main);
-    printWindow.focus();
-    printWindow.print();
+    void (async () => {
+      try {
+        await Promise.all([
+          printDocument.fonts.load('400 14px "Battambang PDF"', "ខ្មែរ"),
+          printDocument.fonts.load('700 14px "Battambang PDF"', "ខ្មែរ"),
+        ]);
+        await printDocument.fonts.ready;
+        if (
+          !printDocument.fonts.check('400 14px "Battambang PDF"', "ខ្មែរ") ||
+          !printDocument.fonts.check('700 14px "Battambang PDF"', "ខ្មែរ")
+        ) {
+          throw new Error("PDF fonts failed to load.");
+        }
+
+        await new Promise<void>((resolve) => {
+          printWindow.requestAnimationFrame(() => {
+            printWindow.requestAnimationFrame(() => resolve());
+          });
+        });
+        printWindow.focus();
+        printWindow.print();
+      } catch (error) {
+        console.error("PDF export preparation failed:", error);
+        printWindow.close();
+        setPdfExportError(
+          "មិនអាចរៀបចំ PDF សម្រាប់បោះពុម្ពបានទេ។ សូមសាកល្បងម្ដងទៀត។",
+        );
+      }
+    })();
   };
 
   if (mobile && !open) return null;
@@ -220,28 +256,57 @@ export function DayMeaningCard({
   return (
     <div
       className={mobile ? "meaning-overlay mobile-meaning-overlay" : undefined}
-      onMouseDown={mobile ? (event) => {
-        if (event.target === event.currentTarget) onClose();
-      } : undefined}
+      onMouseDown={
+        mobile
+          ? (event) => {
+              if (event.target === event.currentTarget) onClose();
+            }
+          : undefined
+      }
     >
-      <article className="meaning-card" role="dialog" aria-modal={mobile} aria-labelledby={mobile ? "mobile-meaning-title" : "meaning-title"}>
+      <article
+        className="meaning-card"
+        role="dialog"
+        aria-modal={mobile}
+        aria-labelledby={mobile ? "mobile-meaning-title" : "meaning-title"}
+      >
         <div className="meaning-header">
           <div>
             <p className="eyebrow">日 · ដុងហ្គុង</p>
-            <h2 id={mobile ? "mobile-meaning-title" : "meaning-title"}>{formatKhmerDateWithWeekday(date)}</h2>
-            <span className="bazi-month-line">{formatLunarBaZiPillarsKhmer(bazi)}</span>
+            <h2 id={mobile ? "mobile-meaning-title" : "meaning-title"}>
+              {formatKhmerDateWithWeekday(date)}
+            </h2>
+            <span className="bazi-month-line">
+              {formatLunarBaZiPillarsKhmer(bazi)}
+            </span>
             <p className="secondary-line">
               {`ឆ្នាំ ${bazi.lunarYear} · ខែ ${bazi.lunarMonth} ${monthBranch.khmer} · ថ្ងៃ ${bazi.lunarDay}`}
             </p>
           </div>
           <div className="meaning-header-actions">
-            <button type="button" className="pdf-export-button" onClick={exportMeaningAsPdf}>
-              <span aria-hidden="true">↓</span>
-              PDF
+            <button
+              type="button"
+              className="pdf-export-button"
+              onClick={exportMeaningAsPdf}
+            >
+              <span aria-hidden="true">ទាញយកជា PDF</span>
             </button>
-            {mobile && <button className="icon-button mobile-close" type="button" onClick={onClose} aria-label="បិទកាត">×</button>}
+            {mobile && (
+              <button
+                className="icon-button mobile-close"
+                type="button"
+                onClick={onClose}
+                aria-label="បិទកាត"
+              >
+                ×
+              </button>
+            )}
           </div>
-          {pdfExportError && <span className="pdf-export-error" role="alert">{pdfExportError}</span>}
+          {pdfExportError && (
+            <span className="pdf-export-error" role="alert">
+              {pdfExportError}
+            </span>
+          )}
         </div>
         {record ? (
           <>
@@ -262,10 +327,15 @@ export function DayMeaningCard({
               </div>
             </div>
             <section className="original-text">
-              <h3><span aria-hidden="true">✦</span> អត្ថបទដើមសំខាន់</h3>
+              <h3>
+                <span aria-hidden="true">✦</span> អត្ថបទដើមសំខាន់
+              </h3>
               <p>{record.original_book_text}</p>
             </section>
-            <section className="elements-section" aria-label="ការវាយតម្លៃធាតុទាំងប្រាំ">
+            <section
+              className="elements-section"
+              aria-label="ការវាយតម្លៃធាតុទាំងប្រាំ"
+            >
               <h3>ធាតុទាំងប្រាំ</h3>
               <div className="elements-grid">
                 {elements.map((element) => {
@@ -276,7 +346,9 @@ export function DayMeaningCard({
                       className={`element-rating${isFocused ? " focused" : ""}`}
                       key={element.key}
                     >
-                      <span className="element-icon" aria-hidden="true">{element.icon}</span>
+                      <span className="element-icon" aria-hidden="true">
+                        {element.icon}
+                      </span>
                       <span className="element-name">{element.khmer}</span>
                       <strong>{rating.label_khmer}</strong>
                       <span
@@ -299,7 +371,9 @@ export function DayMeaningCard({
           </div>
         )}
         <section className="saved-date-editor" aria-label="រក្សាទុកថ្ងៃនេះ">
-          <label htmlFor={`saved-note-${mobile ? "mobile" : "desktop"}-${dateKey(date)}`}>
+          <label
+            htmlFor={`saved-note-${mobile ? "mobile" : "desktop"}-${dateKey(date)}`}
+          >
             ចំណាំ
           </label>
           <textarea
@@ -310,11 +384,19 @@ export function DayMeaningCard({
             rows={2}
           />
           <div className="saved-date-actions">
-            <button type="button" className="today-button" onClick={() => onSaveDate(date, noteDraft)}>
+            <button
+              type="button"
+              className="today-button"
+              onClick={() => onSaveDate(date, noteDraft)}
+            >
               {isSaved ? "រក្សាចំណាំ" : "រក្សាទុក"}
             </button>
             {isSaved && (
-              <button type="button" className="saved-date-remove" onClick={() => onDeleteSavedDate(date)}>
+              <button
+                type="button"
+                className="saved-date-remove"
+                onClick={() => onDeleteSavedDate(date)}
+              >
                 លុប
               </button>
             )}
