@@ -784,6 +784,9 @@ input:focus-visible {
   padding: 10px 24px 0;
 }
 .pdf-export-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 6px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -796,6 +799,15 @@ input:focus-visible {
   transition:
     background 160ms ease,
     border-color 160ms ease;
+}
+.pdf-export-button svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
 }
 .pdf-export-button:hover {
   border-color: var(--gold);

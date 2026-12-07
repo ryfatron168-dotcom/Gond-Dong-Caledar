@@ -289,7 +289,10 @@ export function DayMeaningCard({
               className="pdf-export-button"
               onClick={exportMeaningAsPdf}
             >
-              <span aria-hidden="true">ទាញយកជា PDF</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M8 1.75v8.5m0 0 3-3m-3 3-3-3M2.5 10.25v3h11v-3" />
+              </svg>
+              <span aria-hidden="true">PDF</span>
             </button>
             {mobile && (
               <button
