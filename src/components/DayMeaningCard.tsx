@@ -190,7 +190,7 @@ export function DayMeaningCard({
         card.appendChild(label);
         const score = printDocument.createElement("span");
         score.className = "element-score";
-        score.textContent = `${rating.score}/5`;
+        score.textContent = rating.score === null ? "—" : `${rating.score}/5`;
         card.appendChild(score);
         elementsGrid.appendChild(card);
       });
@@ -356,9 +356,13 @@ export function DayMeaningCard({
                       <strong>{rating.label_khmer}</strong>
                       <span
                         className="element-rating-score-badge"
-                        aria-label={`${rating.score} out of 5`}
+                        aria-label={
+                          rating.score === null
+                            ? "មិនមានពិន្ទុ"
+                            : `${rating.score} out of 5`
+                        }
                       >
-                        {rating.score}/5
+                        {rating.score === null ? "—" : `${rating.score}/5`}
                       </span>
                     </div>
                   );

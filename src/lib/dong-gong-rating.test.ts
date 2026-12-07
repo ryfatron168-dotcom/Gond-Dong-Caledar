@@ -8,6 +8,7 @@ describe("getRatingFilterKey", () => {
     ["😎", "medium"],
     ["👎", "poor"],
     ["❌", "forbidden"],
+    ["—", "unavailable"],
   ] as const)("maps %s to %s", (emoji, expected) => {
     expect(getRatingFilterKey(emoji)).toBe(expected);
   });

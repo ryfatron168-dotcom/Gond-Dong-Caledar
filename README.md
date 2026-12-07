@@ -6,9 +6,9 @@ Offline-first Khmer calendar application. The solar/lunar date and sexagenary da
 
 The authoritative **144-record** dataset is bundled at:
 
-`public/data/dong_gong_master_v4.json`
+`public/data/dong_gong_master_v6.json`
 
-The app validates its record count, unique IDs, and unique lunar-month/day-branch pairs before caching it. It deliberately does not fabricate auspicious readings. Battambang regular and bold WOFF2 files are bundled in `public/fonts/` as `Battambang-Regular.woff2` and `Battambang-Bold.woff2`.
+The app validates its record count, unique IDs, and unique lunar-month/day-branch pairs before caching it. Per-element scores absent from the source remain unavailable; the app does not infer or fabricate readings. Battambang regular and bold WOFF2 files are bundled in `public/fonts/` as `Battambang-Regular.woff2` and `Battambang-Bold.woff2`.
 
 See [INSTALL.md](./INSTALL.md) for Windows setup, production/offline testing, and installation instructions for Desktop, Android, and iOS.
 

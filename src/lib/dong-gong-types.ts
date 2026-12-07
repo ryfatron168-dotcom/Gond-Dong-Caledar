@@ -1,7 +1,7 @@
 export type Rating = {
   emoji: string;
   status: string;
-  score: number;
+  score: number | null;
   label_khmer: string;
 };
 
@@ -32,11 +32,6 @@ export type DongGongRecord = {
     earth: Rating;
     metal: Rating;
     water: Rating;
-  };
-  overall_rating: {
-    status: string;
-    score: number;
-    label_khmer: string;
   };
   original_book_text: string;
 };

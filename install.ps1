@@ -20,7 +20,7 @@ if ([int]$Matches[1] -lt 20) {
 
 $requiredFiles = @(
   "package-lock.json",
-  "public\data\dong_gong_master_v4.json",
+  "public\data\dong_gong_master_v6.json",
   "public\fonts\Battambang-Regular.woff2",
   "public\fonts\Battambang-Bold.woff2"
 )

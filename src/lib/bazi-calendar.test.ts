@@ -9,7 +9,7 @@ import {
   getLunarMonthBranch,
   withClampedDay,
 } from "./bazi-calendar";
-import masterRecords from "../../public/data/dong_gong_master_v4.json";
+import masterRecords from "../../public/data/dong_gong_master_v6.json";
 import {
   findDongGongRecord,
   validateMasterData,
@@ -82,6 +82,25 @@ describe("BaZi calendar", () => {
     expect(record?.month_branch.chinese).toBe(
       getLunarMonthBranch(newYear.lunarMonth).chinese,
     );
+    expect(records.find((item) => item.id === 4)?.elements_rating).toMatchObject({
+      wood: { status: "unavailable", score: null },
+      fire: { status: "unavailable", score: null },
+      earth: { status: "unavailable", score: null },
+      metal: { status: "unavailable", score: null },
+      water: { status: "unavailable", score: null },
+    });
+    const invalidUnavailableScore = records.map((item) =>
+      item.id === 4
+        ? {
+            ...item,
+            elements_rating: {
+              ...item.elements_rating,
+              wood: { ...item.elements_rating.wood, score: 2 },
+            },
+          }
+        : item,
+    );
+    expect(() => validateMasterData(invalidUnavailableScore)).toThrow();
     const firstTigerDayRecord = findDongGongRecord(records, {
       lunarMonth: 1,
       branchChinese: "寅",
@@ -104,7 +123,6 @@ describe("BaZi calendar", () => {
 
     expect(baziDate.stemElementKhmer).toBe("ភ្លើង");
     expect(getBaZiElementKey(baziDate.stemElementKhmer)).toBe("fire");
-    expect(record?.overall_rating.status).toBe("excellent");
     expect(record?.elements_rating.fire).toMatchObject({
       emoji: "👍",
       status: "good",

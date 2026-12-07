@@ -5,7 +5,7 @@
 - Windows 10/11 និង PowerShell
 - Node.js 20 ឬថ្មីជាងនេះ (រួមមាន npm)
 - Chrome ឬ Microsoft Edge សម្រាប់ដំឡើងលើ Desktop
-- ឯកសារទិន្នន័យ `public/data/dong_gong_master_v4.json` និងពុម្ពអក្សរ Battambang ក្នុង `public/fonts/` ត្រូវមាននៅក្នុងគម្រោង។ ឯកសារទាំងនេះត្រូវបានដាក់ជាមួយគម្រោងរួចហើយ។
+- ឯកសារទិន្នន័យ `public/data/dong_gong_master_v6.json` និងពុម្ពអក្សរ Battambang ក្នុង `public/fonts/` ត្រូវមាននៅក្នុងគម្រោង។ ឯកសារទាំងនេះត្រូវបានដាក់ជាមួយគម្រោងរួចហើយ។
 
 ពិនិត្យ Node.js និង npm៖
 
@@ -65,6 +65,6 @@ Offline ដំណើរការបន្ទាប់ពីបានបើក ap
 ## ៥. អាប់ដេត ឬដោះស្រាយបញ្ហា
 
 - អាប់ដេតឯកសារក្នុង app៖ រត់ `npm run build` ម្ដងទៀត ហើយ deploy មាតិកាថ្មីក្នុង `dist/`។ Service Worker នឹងអាប់ដេត cache ពេល browser ពិនិត្យកំណែថ្មី។
-- បើឯកសារទិន្នន័យមិនអាចផ្ទុកបាន សូមពិនិត្យថា `public/data/dong_gong_master_v4.json` មានកំណត់ត្រាត្រឹមត្រូវ ១៤៤។
+- បើឯកសារទិន្នន័យមិនអាចផ្ទុកបាន សូមពិនិត្យថា `public/data/dong_gong_master_v6.json` មានកំណត់ត្រាត្រឹមត្រូវ ១៤៤។
 - បើក DevTools → **Application → Storage** ដើម្បីពិនិត្យ Service Worker, Cache Storage និង IndexedDB។
 - កុំបិទ cache ឬលុប site data ប្រសិនបើចង់រក្សាទុកទិន្នន័យ IndexedDB ក្នុង browser។

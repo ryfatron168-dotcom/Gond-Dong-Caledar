@@ -1,19 +1,24 @@
 import { readAllRecords, replaceRecords } from "./db";
 import { getLunarMonthBranch, type BaZiDate } from "./bazi-calendar";
-import type { DongGongRecord } from "./dong-gong-types";
+import type { DongGongRecord, Rating } from "./dong-gong-types";
 
-const DATA_URL = `${import.meta.env.BASE_URL}data/dong_gong_master_v4.json`;
+const DATA_URL = `${import.meta.env.BASE_URL}data/dong_gong_master_v6.json`;
 
 function isRecord(value: unknown): value is DongGongRecord {
   if (typeof value !== "object" || value === null) return false;
   const item = value as Partial<DongGongRecord>;
-  const isRating = (rating: unknown) =>
-    typeof rating === "object" &&
-    rating !== null &&
-    typeof (rating as DongGongRecord["elements_rating"]["wood"]).emoji === "string" &&
-    typeof (rating as DongGongRecord["elements_rating"]["wood"]).status === "string" &&
-    typeof (rating as DongGongRecord["elements_rating"]["wood"]).score === "number" &&
-    typeof (rating as DongGongRecord["elements_rating"]["wood"]).label_khmer === "string";
+  const isRating = (rating: unknown): rating is Rating => {
+    if (typeof rating !== "object" || rating === null) return false;
+    const candidate = rating as Partial<Rating>;
+    return (
+      typeof candidate.emoji === "string" &&
+      typeof candidate.status === "string" &&
+      typeof candidate.label_khmer === "string" &&
+      (candidate.status === "unavailable"
+        ? candidate.score === null
+        : typeof candidate.score === "number" && Number.isFinite(candidate.score))
+    );
+  };
   return (
     Number.isInteger(item.id) &&
     (item.id ?? 0) >= 1 &&
@@ -38,9 +43,6 @@ function isRecord(value: unknown): value is DongGongRecord {
     isRating(item.elements_rating?.earth) &&
     isRating(item.elements_rating?.metal) &&
     isRating(item.elements_rating?.water) &&
-    typeof item.overall_rating?.status === "string" &&
-    typeof item.overall_rating.score === "number" &&
-    typeof item.overall_rating?.label_khmer === "string" &&
     typeof item.original_book_text === "string"
   );
 }
@@ -82,7 +84,7 @@ export async function loadDongGongRecords(): Promise<DongGongRecord[]> {
   const response = await fetch(DATA_URL, { cache: "no-store" });
   if (response.status === 404) {
     throw new Error(
-      "មិនទាន់មានទិន្នន័យដុងហ្គុងទេ។ សូមដាក់ឯកសារ dong_gong_master_v4.json ក្នុងថត public/data/។",
+      "មិនទាន់មានទិន្នន័យដុងហ្គុងទេ។ សូមដាក់ឯកសារ dong_gong_master_v6.json ក្នុងថត public/data/។",
     );
   }
   if (!response.ok) {

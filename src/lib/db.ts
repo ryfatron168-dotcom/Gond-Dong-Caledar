@@ -19,6 +19,12 @@ class DongGongDatabase extends Dexie {
       records: "id, month_branch.month_number, day_branch.chinese, [month_branch.month_number+day_branch.chinese]",
       savedDates: "date",
     });
+    this.version(3)
+      .stores({
+        records: "id, month_branch.month_number, day_branch.chinese, [month_branch.month_number+day_branch.chinese]",
+        savedDates: "date",
+      })
+      .upgrade((transaction) => transaction.table("records").clear());
   }
 }
 
