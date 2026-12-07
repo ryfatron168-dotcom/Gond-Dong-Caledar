@@ -1,6 +1,6 @@
 # ប្រតិទិនដុងហ្គុង (Dong Gong Calendar)
 
-Offline-first Khmer calendar application. The solar/lunar date and sexagenary day-cycle calculations are client-side; Dong Gong readings are loaded from the bundled master JSON and cached in IndexedDB. Saved dates and their optional notes are also stored locally in the browser's IndexedDB database (`dong-gong-calendar`), so they remain available offline on that device.
+Offline-first Khmer calendar application. The solar/lunar date and sexagenary day-cycle calculations are client-side; Dong Gong readings are loaded from the bundled master JSON and refreshed in IndexedDB whenever the app can reach the server. The latest loaded records remain available offline. Saved dates and their optional notes are also stored locally in the browser's IndexedDB database (`dong-gong-calendar`), so they remain available offline on that device.
 
 ## Bundled local assets
 

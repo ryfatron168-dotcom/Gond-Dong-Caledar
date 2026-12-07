@@ -11,10 +11,10 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icons/icon-192.png", "icons/icon-512.png", "fonts/*.woff2", "data/*.json"],
+      includeAssets: ["icons/icon-192.png", "icons/icon-512.png", "fonts/*.woff2"],
       manifest: false,
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2,json}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
         navigateFallback: `${basePath}index.html`,
         runtimeCaching: [
           {
@@ -28,7 +28,7 @@ export default defineConfig({
           },
           {
             urlPattern: ({ url }) => url.pathname.includes("/data/"),
-            handler: "CacheFirst",
+            handler: "NetworkFirst",
             options: {
               cacheName: "dong-gong-data-v1",
               expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },

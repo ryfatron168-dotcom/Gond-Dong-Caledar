@@ -79,9 +79,14 @@ export function validateMasterData(value: unknown): DongGongRecord[] {
 
 export async function loadDongGongRecords(): Promise<DongGongRecord[]> {
   const cached = await readAllRecords();
-  if (cached.length === 144) return validateMasterData(cached);
 
-  const response = await fetch(DATA_URL, { cache: "no-store" });
+  let response: Response;
+  try {
+    response = await fetch(DATA_URL, { cache: "no-store" });
+  } catch (error) {
+    if (cached.length === 144) return validateMasterData(cached);
+    throw error;
+  }
   if (response.status === 404) {
     throw new Error(
       "មិនទាន់មានទិន្នន័យដុងហ្គុងទេ។ សូមដាក់ឯកសារ dong_gong_master_v6.json ក្នុងថត public/data/។",

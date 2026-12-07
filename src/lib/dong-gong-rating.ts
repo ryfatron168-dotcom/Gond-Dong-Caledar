@@ -9,7 +9,7 @@ export const ratingFilters = [
   { key: "medium", label: "😎 មធ្យម", emoji: "😎" },
   { key: "poor", label: "👎 មិនសូវល្អ", emoji: "👎" },
   { key: "forbidden", label: "❌ ហាម", emoji: "❌" },
-  { key: "unavailable", label: "មិនមានក្នុងសៀវភៅ", emoji: "—" },
+  { key: "unavailable", label: "— មិនមានទិន្នន័យ", emoji: "—" },
 ] as const;
 
 export type RatingFilterKey = (typeof ratingFilters)[number]["key"];
