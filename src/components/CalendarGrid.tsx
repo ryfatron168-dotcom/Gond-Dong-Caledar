@@ -68,7 +68,7 @@ export function CalendarGrid({
               type="button"
               onClick={() => onSelectDate(date)}
               aria-pressed={isSelected}
-              aria-label={`${isOutsideMonth ? "ថ្ងៃខែក្បែរ " : ""}${date.getDate()} ${bazi.displayNameKhmer}${elementRating ? ` ${elementRating.label_khmer}` : ""}${isSaved ? " បានរក្សាទុក" : ""}`}
+              aria-label={`${isOutsideMonth ? "ថ្ងៃខែក្បែរ " : ""}${date.getDate()} ${bazi.displayNameKhmer}${isToday ? " ថ្ងៃនេះ" : ""}${elementRating ? ` ${elementRating.label_khmer}` : ""}${isSaved ? " បានរក្សាទុក" : ""}`}
             >
               <span className="date-number">{date.getDate()}</span>
               <span className="bazi-name">{bazi.displayNameKhmer}</span>
