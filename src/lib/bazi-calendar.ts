@@ -34,6 +34,11 @@ const khmerMonths = [
 ];
 
 const khmerWeekdays = ["អាទិត្យ", "ចន្ទ", "អង្គារ", "ពុធ", "ព្រហស្បតិ៍", "សុក្រ", "សៅរ៍"];
+const khmerDigits = ["០", "១", "២", "៣", "៤", "៥", "៦", "៧", "៨", "៩"];
+
+function toKhmerNumerals(value: number): string {
+  return String(value).replace(/\d/g, (digit) => khmerDigits[Number(digit)]);
+}
 
 const stems = [
   { chinese: "甲", element: "ឈើ", polarity: "+" },
@@ -158,7 +163,7 @@ export function formatKhmerDate(date: Date): string {
 
 export function formatKhmerDateWithWeekday(date: Date): string {
   if (!Number.isFinite(date.getTime())) throw new RangeError("Invalid calendar date.");
-  return `ថ្ងៃ${khmerWeekdays[date.getDay()]} ទី${date.getDate()} ខែ${khmerMonths[date.getMonth()]} ឆ្នាំ${date.getFullYear()}`;
+  return `ថ្ងៃ${khmerWeekdays[date.getDay()]} ទី${toKhmerNumerals(date.getDate())} ខែ${khmerMonths[date.getMonth()]} ឆ្នាំ${toKhmerNumerals(date.getFullYear())}`;
 }
 
 export function dateKey(date: Date): string {

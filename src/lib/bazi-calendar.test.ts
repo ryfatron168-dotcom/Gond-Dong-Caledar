@@ -48,9 +48,9 @@ describe("BaZi calendar", () => {
     );
   });
 
-  it("formats meaning-card dates with the Khmer weekday", () => {
-    expect(formatKhmerDateWithWeekday(new Date(2026, 11, 6))).toBe(
-      "ថ្ងៃអាទិត្យ ទី6 ខែធ្នូ ឆ្នាំ2026",
+  it("formats meaning-card dates with the Khmer weekday and numerals", () => {
+    expect(formatKhmerDateWithWeekday(new Date(2026, 11, 7))).toBe(
+      "ថ្ងៃចន្ទ ទី៧ ខែធ្នូ ឆ្នាំ២០២៦",
     );
   });
 
