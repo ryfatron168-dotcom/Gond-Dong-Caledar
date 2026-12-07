@@ -847,15 +847,34 @@ input:focus-visible {
   font-size: 23px;
   line-height: 1.5;
 }
-.bazi-month-line,
 .bazi-day-line {
   margin: 3px 0 0;
   font-size: 19px;
   font-weight: 700;
   line-height: 1.5;
 }
-.bazi-month-line {
+.bazi-pillars-table {
+  width: min(100%, 270px);
+  margin: 3px 0 0;
+  table-layout: fixed;
+  border-collapse: collapse;
   color: var(--gold-bright);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.bazi-pillars-table th,
+.bazi-pillars-table td {
+  padding: 2px 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+.bazi-pillars-table thead th {
+  border-bottom: 1px solid var(--border);
+}
+.bazi-pillars-table th + th,
+.bazi-pillars-table td + td {
+  border-left: 1px solid var(--border);
 }
 .bazi-day-line {
   color: var(--text);
@@ -1341,7 +1360,6 @@ input:focus-visible {
   .meaning-header h2 {
     font-size: 20px;
   }
-  .bazi-month-line,
   .bazi-day-line {
     font-size: 18px;
   }

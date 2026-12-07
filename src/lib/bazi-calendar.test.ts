@@ -6,6 +6,7 @@ import {
   formatKhmerDateWithWeekday,
   formatLunarBaZiPillarsKhmer,
   getBaZiDate,
+  getLunarBaZiPillarsKhmer,
   getLunarMonthBranch,
   withClampedDay,
 } from "./bazi-calendar";
@@ -58,6 +59,14 @@ describe("BaZi calendar", () => {
     expect(formatLunarBaZiPillarsKhmer(getBaZiDate(new Date(2024, 1, 10)))).toBe(
       "ថ្ងៃឈើ+ រោង · ខែភ្លើង+ ខាល · ឆ្នាំឈើ+ រោង",
     );
+  });
+
+  it("provides BaZi pillar labels and branches as three table columns", () => {
+    expect(getLunarBaZiPillarsKhmer(getBaZiDate(new Date(2024, 1, 10)))).toEqual([
+      { label: "ថ្ងៃឈើ+", branch: "រោង" },
+      { label: "ខែភ្លើង+", branch: "ខាល" },
+      { label: "ឆ្នាំឈើ+", branch: "រោង" },
+    ]);
   });
 
   it("keeps the selected day valid when changing year or month", () => {

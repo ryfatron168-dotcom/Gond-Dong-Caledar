@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import {
   dateKey,
   formatKhmerDateWithWeekday,
-  formatLunarBaZiPillarsKhmer,
   getBaZiDate,
+  getLunarBaZiPillarsKhmer,
   getLunarMonthBranch,
 } from "../lib/bazi-calendar";
 import { getBaZiElementKey } from "../lib/dong-gong-rating";
@@ -43,6 +43,7 @@ export function DayMeaningCard({
   const [noteDraft, setNoteDraft] = useState(savedNote);
   const [pdfExportError, setPdfExportError] = useState("");
   const bazi = getBaZiDate(date);
+  const baziPillars = getLunarBaZiPillarsKhmer(bazi);
   const monthBranch = getLunarMonthBranch(bazi.lunarMonth);
   const focusedElementKey = getBaZiElementKey(bazi.stemElementKhmer);
   const focusedRating = record?.elements_rating[focusedElementKey];
@@ -95,7 +96,10 @@ export function DayMeaningCard({
       .eyebrow { margin: 0 0 5px; color: var(--gold); font-size: 12px; font-weight: 700; }
       h1 { margin: 0; font-size: 25px; line-height: 1.5; }
       .secondary { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
-      .bazi-month-line { display: block; margin: 4px 0 0; color: var(--gold-bright); font-size: 19px; font-weight: 700; line-height: 1.5; }
+      .bazi-pillars-table { width: min(100%, 320px); margin: 4px 0 0; table-layout: fixed; border-collapse: collapse; color: var(--gold-bright); font-size: 19px; font-weight: 700; line-height: 1.5; }
+      .bazi-pillars-table th, .bazi-pillars-table td { padding: 2px 6px; text-align: center; white-space: nowrap; }
+      .bazi-pillars-table thead th { border-bottom: 1px solid var(--border); }
+      .bazi-pillars-table th + th, .bazi-pillars-table td + td { border-left: 1px solid var(--border); }
       .officer, .rating, .section { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
       .officer strong, .rating strong { color: var(--gold-bright); }
       .label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 12px; }
@@ -127,10 +131,29 @@ export function DayMeaningCard({
     const heading = printDocument.createElement("h1");
     heading.textContent = formatKhmerDateWithWeekday(date);
     header.appendChild(heading);
-    const baziLines = printDocument.createElement("p");
-    baziLines.className = "bazi-month-line";
-    baziLines.textContent = formatLunarBaZiPillarsKhmer(bazi);
-    header.appendChild(baziLines);
+    const baziPillarsTable = printDocument.createElement("table");
+    baziPillarsTable.className = "bazi-pillars-table";
+    baziPillarsTable.setAttribute("aria-label", "ថ្ងៃ ខែ និងឆ្នាំតាមវដ្តបាហ្ស៊ី");
+    const baziPillarsHead = printDocument.createElement("thead");
+    const baziPillarsHeadRow = printDocument.createElement("tr");
+    baziPillars.forEach(({ label }) => {
+      const cell = printDocument.createElement("th");
+      cell.scope = "col";
+      cell.textContent = label;
+      baziPillarsHeadRow.appendChild(cell);
+    });
+    baziPillarsHead.appendChild(baziPillarsHeadRow);
+    baziPillarsTable.appendChild(baziPillarsHead);
+    const baziPillarsBody = printDocument.createElement("tbody");
+    const baziPillarsBodyRow = printDocument.createElement("tr");
+    baziPillars.forEach(({ branch }) => {
+      const cell = printDocument.createElement("td");
+      cell.textContent = branch;
+      baziPillarsBodyRow.appendChild(cell);
+    });
+    baziPillarsBody.appendChild(baziPillarsBodyRow);
+    baziPillarsTable.appendChild(baziPillarsBody);
+    header.appendChild(baziPillarsTable);
     const lunarDetails = printDocument.createElement("p");
     lunarDetails.className = "secondary";
     lunarDetails.textContent = `ឆ្នាំ ${bazi.lunarYear} · ខែ ${bazi.lunarMonth} ${monthBranch.khmer} · ថ្ងៃ ${bazi.lunarDay}`;
@@ -276,9 +299,27 @@ export function DayMeaningCard({
             <h2 id={mobile ? "mobile-meaning-title" : "meaning-title"}>
               {formatKhmerDateWithWeekday(date)}
             </h2>
-            <span className="bazi-month-line">
-              {formatLunarBaZiPillarsKhmer(bazi)}
-            </span>
+            <table
+              className="bazi-pillars-table"
+              aria-label="ថ្ងៃ ខែ និងឆ្នាំតាមវដ្តបាហ្ស៊ី"
+            >
+              <thead>
+                <tr>
+                  {baziPillars.map(({ label }) => (
+                    <th key={label} scope="col">
+                      {label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  {baziPillars.map(({ label, branch }) => (
+                    <td key={label}>{branch}</td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
             <p className="secondary-line">
               {`ឆ្នាំ ${bazi.lunarYear} · ខែ ${bazi.lunarMonth} ${monthBranch.khmer} · ថ្ងៃ ${bazi.lunarDay}`}
             </p>

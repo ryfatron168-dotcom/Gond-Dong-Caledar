@@ -142,7 +142,9 @@ export function getLunarMonthBranch(monthNumber: number) {
   return branches[lunarMonthBranches[monthNumber - 1]];
 }
 
-export function formatLunarBaZiPillarsKhmer(date: BaZiDate): string {
+export function getLunarBaZiPillarsKhmer(
+  date: BaZiDate,
+): { label: string; branch: string }[] {
   const yearCycleIndex = ((date.lunarYear - 4) % 60 + 60) % 60;
   const yearStemIndex = yearCycleIndex % 10;
   const yearBranchIndex = yearCycleIndex % 12;
@@ -150,10 +152,22 @@ export function formatLunarBaZiPillarsKhmer(date: BaZiDate): string {
     (yearStemIndex % 5) * 2 + 2 + date.lunarMonth - 1
   ) % 10;
   const monthBranchIndex = lunarMonthBranches[date.lunarMonth - 1];
-  const formatPillar = (stemIndex: number, branchIndex: number) =>
-    `${stems[stemIndex].element}${stems[stemIndex].polarity} ${branches[branchIndex].khmer}`;
+  const pillar = (label: string, stemIndex: number, branchIndex: number) => ({
+    label: `${label}${stems[stemIndex].element}${stems[stemIndex].polarity}`,
+    branch: branches[branchIndex].khmer,
+  });
 
-  return `ថ្ងៃ${formatPillar(date.stemIndex, date.branchIndex)} · ខែ${formatPillar(monthStemIndex, monthBranchIndex)} · ឆ្នាំ${formatPillar(yearStemIndex, yearBranchIndex)}`;
+  return [
+    pillar("ថ្ងៃ", date.stemIndex, date.branchIndex),
+    pillar("ខែ", monthStemIndex, monthBranchIndex),
+    pillar("ឆ្នាំ", yearStemIndex, yearBranchIndex),
+  ];
+}
+
+export function formatLunarBaZiPillarsKhmer(date: BaZiDate): string {
+  return getLunarBaZiPillarsKhmer(date)
+    .map(({ label, branch }) => `${label} ${branch}`)
+    .join(" · ");
 }
 
 export function formatKhmerDate(date: Date): string {
