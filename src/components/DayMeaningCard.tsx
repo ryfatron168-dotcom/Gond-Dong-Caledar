@@ -62,7 +62,7 @@ export function DayMeaningCard({
   const exportMeaningAsPdf = () => {
     const printWindow = window.open("", "_blank");
     if (!printWindow) {
-      setPdfExportError("សូមអនុញ្ញាតឲ្យបើកផ្ទាំងថ្មី រួចសាកល្បងម្ដងទៀត។");
+      setPdfExportError("សូមអនុញ្ញាតឲ្យបើកផ្ទាំងថ្មី ឬបើកក្នុង Safari រួចសាកល្បងម្ដងទៀត។");
       return;
     }
 
@@ -211,7 +211,8 @@ export function DayMeaningCard({
     main.appendChild(footer);
 
     printDocument.body.appendChild(main);
-    printWindow.setTimeout(() => printWindow.print(), 300);
+    printWindow.focus();
+    printWindow.print();
   };
 
   if (mobile && !open) return null;
